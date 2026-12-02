@@ -21,7 +21,7 @@ T.RadioButton {
         y: control.topPadding + (control.availableHeight - height) / 2
         radius: width / 2
         color: "#282a2e"
-        border.color: control.checked ? "#eeeeee" : control.hovered ? "#888888" : "#444444"
+        border.color: control.checked ? "#eeeeee" : control.hovered ? "#c5c8c6" : "#6f737a"
 
         Rectangle {
             anchors.centerIn: parent

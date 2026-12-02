@@ -21,7 +21,7 @@ T.Switch {
         y: control.topPadding + (control.availableHeight - height) / 2
         radius: height / 2
         color: control.checked ? "#eeeeee" : "#282a2e"
-        border.color: control.checked ? "#eeeeee" : "#444444"
+        border.color: control.checked ? "#eeeeee" : "#6f737a"
 
         Rectangle {
             y: 2

@@ -31,6 +31,8 @@ done
 
 # set the panel mode (e.g. 120Hz) and DPI once; `monitor-hotplug watch &` would also follow plugging
 [ "@AADD_HOTPLUG@" = 1 ] && monitor-hotplug
+# GTK reads its DPI from here; monitor-hotplug keeps the conf in sync
+command -v xsettingsd >/dev/null && xsettingsd &
 xss-lock -- lock &
 dunst &
 # SNI -> XEmbed bridge: Qt/Electron apps only publish D-Bus tray icons,

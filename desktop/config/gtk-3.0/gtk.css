@@ -1,2 +1,5 @@
 @import 'colors.css';
 @import 'toggles.css';
+
+/* gtk3 has no :focus-visible/:focus-within */
+button:focus, entry:focus, spinbutton:focus { border-color: #c5c8c6; }

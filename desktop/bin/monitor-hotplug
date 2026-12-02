@@ -28,6 +28,22 @@ dpi_of() {
 }
 
 setdpi() {
+	# GTK takes its DPI from XSETTINGS (overrides settings.ini) and rescales live
+	xs=${XDG_CONFIG_HOME:-$HOME/.config}/xsettingsd/xsettingsd.conf
+	mkdir -p "${xs%/*}" && touch "$xs"
+	sed -i '/^\(Xft\/DPI\|Gdk\/UnscaledDPI\|Gtk\/CursorThemeSize\) /d' "$xs"
+	printf 'Xft/DPI %s\nGdk/UnscaledDPI %s\nGtk/CursorThemeSize %s\n' \
+		$(($1 * 1024)) $(($1 * 1024)) $(($1 * 24 / 96)) >> "$xs"
+	pkill -HUP -x xsettingsd
+	# Same hand travel per UI element: scale pointer motion by this DPI over the
+	# panel's. Accelerated (relative) devices only - a touchscreen's matrix is
+	# its screen mapping. ponytail: mice plugged in later keep the old matrix.
+	f=$(awk -v a="$1" -v b="$(dpi_of "$INTERNAL")" 'BEGIN{print a/b}')
+	for id in $(xinput list --id-only); do
+		xinput list-props "$id" 2>/dev/null | grep -q 'libinput Accel Speed (' &&
+			xinput set-prop "$id" 'Coordinate Transformation Matrix' "$f" 0 0 0 "$f" 0 0 0 1
+	done
+
 	[ "$1" = "$(xrdb -query | awk -F'[:\t ]+' '/^Xft.dpi/{print $2}')" ] && return
 	printf 'Xft.dpi: %s\nXcursor.size: %s\n' "$1" "$(($1 * 24 / 96))" | xrdb -merge
 	# Only HUP a dwm that actually has the handler - an older build would just

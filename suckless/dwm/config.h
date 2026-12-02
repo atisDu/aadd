@@ -20,7 +20,7 @@ static const int showsystray        = 1;     /* 0 means no systray */
 
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
-static const char *fonts[]          = { "Fantasque Sans Mono:pixelsize=@AADD_FONT_PX@" };
+static const char *fonts[]          = { "Fantasque Sans Mono:pixelsize=@AADD_FONT_PX@", "FantasqueSansM Nerd Font Propo:pixelsize=@AADD_FONT_PX@" };
 static const char dmenufont[]       = "Fantasque Sans Mono:pixelsize=@AADD_FONT_PX@";
 static const char col_gray1[]       = "#1d1f21";	     /*    "#1d1f21"; */
 static const char col_gray2[]       = "#444444";

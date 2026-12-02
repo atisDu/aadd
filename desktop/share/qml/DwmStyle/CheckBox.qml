@@ -21,7 +21,7 @@ T.CheckBox {
         y: control.topPadding + (control.availableHeight - height) / 2
         radius: 4
         color: control.checkState === Qt.Unchecked ? "#282a2e" : "#eeeeee"
-        border.color: control.checkState !== Qt.Unchecked ? "#eeeeee" : control.hovered ? "#888888" : "#444444"
+        border.color: control.checkState !== Qt.Unchecked ? "#eeeeee" : control.hovered ? "#c5c8c6" : "#6f737a"
 
         Text {
             anchors.centerIn: parent

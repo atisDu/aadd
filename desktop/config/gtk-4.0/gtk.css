@@ -1,2 +1,7 @@
 @import 'colors.css';
 @import '../gtk-3.0/toggles.css';
+
+/* IntelliJ focus ring: light outline + soft halo, only for keyboard focus */
+button:focus-visible { border-color: #c5c8c6; box-shadow: 0 0 0 2px alpha(#c5c8c6, 0.25); outline: none; }
+entry:focus-within, spinbutton:focus-within { border-color: #c5c8c6; box-shadow: 0 0 0 2px alpha(#c5c8c6, 0.25); outline: none; }
+spinbutton:focus-within > text { box-shadow: none; }
